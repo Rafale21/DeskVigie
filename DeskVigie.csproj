@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>5</LangVersion>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>DeskVigie</AssemblyName>
+    <StartupObject>WidgetHub</StartupObject>
+    <ApplicationIcon>Assets\Compteur.ico</ApplicationIcon>
+    <AppConfig>DeskVigie.exe.config</AppConfig>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <Compile Include="Source\**\*.cs" />
+    <EmbeddedResource Include="Assets\Compteur.ico" LogicalName="DeskVigie.Compteur.ico" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="UIAutomationClient" />
+    <Reference Include="UIAutomationTypes" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Diagnostics.Tracing.TraceEvent">
+      <HintPath>Lib\Microsoft.Diagnostics.Tracing.TraceEvent.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.Diagnostics.FastSerialization">
+      <HintPath>Lib\Microsoft.Diagnostics.FastSerialization.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <None Include="*.cmd;CPU\*.cmd;Conso\*.cmd;Disques\*.cmd;GPU\*.cmd;Horloge\*.cmd;Image\*.cmd;Reseau\*.cmd;Top\*.cmd;Lisez-moi.txt;Lib\**\*"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

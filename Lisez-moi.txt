@@ -1,0 +1,183 @@
+﻿DeskVigie v1.5.10 pour Windows 10 et 11 avec .NET Framework 4.8
+
+Mise à jour depuis Widgets PC
+- Quitte l’ancienne version avant de lancer DeskVigie. Les réglages
+  et positions enregistrés sont réutilisés.
+- Si le démarrage automatique était réglé sur Mode administrateur,
+  sélectionne ce mode de nouveau depuis DeskVigie pour actualiser la copie
+  utilisée par Windows.
+
+Fermer les anciennes versions, extraire tout le ZIP et lancer Lancer-Tous.cmd
+pour ouvrir les widgets principaux et les TOP instantanés. Les .cmd de chaque
+dossier lancent aussi leur widget séparément. Relancer le même widget permet
+d’en ouvrir une autre instance.
+
+Image
+- Lance Image/Lancer-Gadget-Image.cmd. Le même lanceur ouvre des instances
+  indépendantes. Configure chacune via clic droit > Lien direct de l’image.
+  Les instances ouvertes sont retrouvées au prochain Lancer-Tous.cmd,
+  même si le démarrage automatique de Windows est désactivé.
+- Utilise une adresse HTTP ou HTTPS qui renvoie directement une image.
+  Effacer l’adresse dans le champ remet l’instance à vide.
+- Taille 1 et Taille 2 se règlent séparément par clic droit. Les tailles
+  par défaut sont 160 px et 320 px. Un clic simple bascule entre les deux
+  vues, chacune avec sa position. Taille originale suit la résolution
+  reçue dans la limite de la place à l’écran.
+- L’actualisation démarre dès l’ouverture. Choisis ensuite l’intervalle seul
+  ou une heure locale de référence et un intervalle. Si la référence est
+  16 h 02 et l’intervalle est 1 h, une ouverture à 16 h 30 charge l’image
+  aussitôt et la prochaine actualisation planifiée a lieu à 17 h 02.
+- Clic droit > Actualiser l’image lance un téléchargement manuel.
+  En cas d’échec, la dernière image reçue reste affichée.
+
+Réglages communs
+- Les choix de chaque instance sont enregistrés dès leur modification.
+  Lancer-Tous.cmd rouvre les instances mémorisées, dont les GPU et TOP Max.
+- Un capteur choisi manuellement reste sélectionné s’il est temporairement
+  absent. Le widget affichera sa mesure dès qu’il redevient disponible.
+- Ajouter un widget, dans le menu de l’icône, ouvre une nouvelle fenêtre,
+  y compris une autre instance d’un widget déjà ouvert.
+- Tous les widgets au premier plan active ou désactive ce réglage pour
+  les fenêtres ouvertes et fixe le défaut des nouvelles instances.
+  Tu peux également modifier une instance depuis Widgets ouverts.
+- Aide > Récupération et réglages propose Sauvegarder et Charger les
+  réglages. Le fichier .wpc.xml contient les positions, les instances,
+  les préférences et les liens d’images. Le chargement demande confirmation
+  puis rouvre les widgets sauvegardés. Le mode de démarrage de Windows
+  reste propre à chaque PC.
+- Le menu Langue est également accessible depuis l’icône de notification.
+- Aide, dans le menu de l’icône, ouvre le guide, les détails des capteurs
+  ou la page de don Ko-fi. Les widgets ouvrent aussi le guide des capteurs.
+- Dans Aide > Récupération et réglages, Réinitialiser tous les paramètres
+  efface le Registre de DeskVigie après
+  confirmation, y compris les instances, les liens d’images et les positions.
+  Le lancement automatique est désactivé et la suite se ferme.
+- Synchroniser les thèmes, Couleur de Windows et Teinter le fond sombre
+  sont activés par défaut pour une configuration neuve.
+- Dans le menu de l’icône, Widgets ouverts liste les fenêtres et leurs
+  instances, y compris celles qui sont masquées ou hors écran. Tu peux
+  faire clignoter un widget, le ramener sur l’écran principal, restaurer
+  sa position par défaut ou réinitialiser ses réglages individuels.
+- Afficher-Icone.cmd réaffiche l’icône même si aucun widget n’est ouvert.
+  Si DeskVigie tourne déjà en administrateur, Windows peut demander
+  une confirmation pour que le lanceur communique avec lui.
+- Ouvrir le dossier des widgets est disponible via le menu de tout widget
+  ou celui de l’icône dans la zone de notification.
+- Chaque position est mémorisée dès la fin du déplacement.
+- Après une mise à jour en mode administrateur, sélectionne à nouveau
+  ce mode pour actualiser la copie utilisée au démarrage.
+- Clic droit > Afficher le graphique permet de réduire CPU, NET, Disques,
+  GPU et Conso. Les mesures instantanées restent affichées et le réglage
+  est mémorisé par widget. Les commandes du graphique réapparaissent
+  quand il est réactivé.
+- Clic droit > Thème > Synchroniser les thèmes partage le thème et ses options
+  entre les widgets de cette version. Désactiver la synchronisation pour
+  personnaliser chaque instance. Couleur de Windows suit l’accent Windows et est cochée par défaut.
+  Teinter le fond sombre applique une teinte discrète au panneau et au
+  graphique. Transparent continue à retirer le fond.
+- Clic droit > Langue propose Automatique, Français, English, tlhIngan Hol,
+  chinois simplifié, hindi, espagnol, arabe, bengali, portugais, russe et
+  ourdou. Automatique suit la langue Windows quand elle est prise en charge.
+  Les noms des appareils et des capteurs viennent de leurs fournisseurs.
+- Clic droit > Aide capteurs décrit la configuration HWiNFO et Libre Hardware
+  Monitor ainsi que les prérequis du Top NET et de la consommation mesurée.
+- Clic droit > Démarrer avec Windows (ou depuis l’icône) donne trois choix :
+  Désactivé, Mode normal et Mode administrateur. Les deux modes utilisent
+  le Planificateur de tâches et rouvrent les widgets environ 15 secondes
+  après la connexion. Un widget qui échoue est retenté trois fois.
+- Le mode administrateur demande une confirmation Windows lors de son
+  activation et installe une copie de la suite dans Program Files. Il
+  utilise le même compte Windows, qui doit disposer des droits admin.
+- Au premier lancement de cette version, une ancienne entrée de démarrage
+  est remplacée. La liste récupère les widgets par défaut absents et
+  conserve les instances mémorisées.
+
+Disques
+- Nom, température, capacité utilisée/totale tiennent sur la première ligne.
+  Sous la barre figurent ↓ (lecture), activité en % et ↑ (écriture).
+  Capacités et débits sont arrondis à trois chiffres significatifs.
+- Le graphique trace l’activité de 0 à 100 %, calculée à partir du temps
+  où le volume n’est pas inactif. Les débits restent visibles sous la barre.
+- Un clic sur un volume l’isole et cadre sa ligne. Choisir Tous pour revoir
+  l’ensemble. Le menu Volumes affichés permet de masquer un volume.
+- Le capteur de température appartient au disque physique. Un tiret signifie
+  que Windows ou le fournisseur de capteurs ne donne pas cette température.
+
+GPU et CPU
+- La fréquence se trouve à gauche de la charge sur les deux widgets.
+  La fréquence, la charge globale et sa courbe sont orange. La RAM et
+  la VRAM partagent le même violet.
+- Le GPU propose 30 s, 1 min, 2 min et 5 min entre la température et
+  la ventilation. Le réglage est mémorisé par widget.
+- Clic droit > Afficher les lignes des threads replie les indicateurs CPU
+  sous le graphique. Le tracé par thread reste disponible.
+- Chaque thread occupe une ligne dans une seule colonne. Le numéro, la
+  température et la charge restent à leur place, dans la couleur de la
+  courbe du thread.
+- Un clic sur la température ou son tiret permet de choisir le capteur
+  de ce thread. Le choix reste mémorisé par widget. Sélectionner
+  Automatique pour retrouver la température associée au cœur.
+- En mode automatique, les threads d’un même cœur partagent sa température.
+  Si aucune sonde par cœur ne peut être associée à la ligne, elle affiche
+  un tiret. Dans HWiNFO, publier les sondes individuelles des cœurs via
+  Report value in Gadget.
+- La liste affiche tous les threads par défaut. Clic droit > Répartir les
+  threads sur plusieurs pages active la pagination. Utiliser la molette
+  pour changer de page ou faire défiler une liste plus haute que l’écran.
+- En sélection Automatique, le widget GPU cherche le meilleur modèle
+  correspondant. Si plusieurs sondes viennent d’un seul appareil publié,
+  il peut choisir directement cet appareil. Si deux GPU restent
+  indiscernables, sélectionner leur capteur manuellement.
+- Sur CPU, les deux menus de capteurs proposent maintenant Automatique.
+  Si HWiNFO ne publie qu’un type de mesure, Libre Hardware Monitor peut
+  compléter l’autre. Via HWiNFO activer Enable reporting to Gadget puis
+  Report value in Gadget pour les capteurs. Via Libre Hardware Monitor,
+  activer son serveur local 127.0.0.1:8085.
+- La mémoire GPU partagée indique l’usage actuel de la RAM du PC par le GPU.
+
+Consommation
+- Clique sur la durée sous le graphique pour choisir 30 s, 1 min, 2 min
+  ou 5 min. Le choix est mémorisé par widget.
+- La puissance de recharge apparaît à côté de la consommation, en plus
+  petit et précédée du signe −, pendant la charge si un capteur ou le
+  pilote de la batterie fournit cette mesure.
+- Le sélecteur d’équipement est en haut à droite. La consommation et la
+  puissance de recharge apparaissent sous CONSO.
+- Sur un PC à batterie, le pourcentage apparaît en vert quand la charge est
+  arrêtée sur secteur (y compris sous 100 %), en jaune en décharge, en rouge
+  en état critique et en cyan pendant la charge. L’autonomie restante
+  s’affiche en décharge lorsque Windows l’estime.
+- Le symbole ≈ signale une estimation. Total mesuré exige un capteur
+  d’entrée d’alimentation. La batterie ne figure pas sur la courbe.
+
+Horloge et zone de notification
+- Cliquer sur l’heure fait défiler 24 h, 12 h AM/PM et l’horloge à aiguilles.
+  Cliquer sur la semaine ouvre le choix des règles régionales ou ISO 8601.
+- L’icône dans la zone de notification est visible par défaut. Si tu la
+  masques, fais un clic droit sur un widget > Afficher l’icône. Depuis cette icône, on peut masquer ou
+  réafficher tous les widgets, masquer l’icône ou quitter la suite.
+- Tous les lanceurs ouvrent leurs fenêtres dans le même processus DeskVigie.
+
+TOP
+- Top/Lancer-Top-GPU.cmd et Top/Lancer-Top-Max-GPU.cmd classent l’activité
+  GPU par processus selon le moteur graphique qu’il utilise le plus.
+- Top/Lancer-Top-Disques.cmd et Top/Lancer-Top-Max-Disques.cmd ouvrent
+  les classements Disques. Le pourcentage du processus est sa part des
+  transferts attribués, multipliée par l’activité mesurée du lecteur.
+  Exemple : lecteur C: actif à 1 %, dont 50 % des octets attribués à un
+  processus, donne 0,5%C.
+  La lettre reprend la couleur du widget Disques. Si nécessaire, clique
+  sur Admin requis pour lancer le relevé Windows avec les droits admin.
+- Les processus sont alignés à gauche et leurs valeurs à droite.
+- Top/Lancer-Top.cmd lance les classements instantanés.
+  Top/Lancer-Top-Max.cmd lance les variantes qui mémorisent les pics.
+- Les Top Max affichent le nom complet et un bouton ↻ à droite, près de Max.
+  Sur Top Max NET, le sens de trafic reste réglable entre NET et Max.
+- Un clic sur un processus ouvre le Gestionnaire des tâches. Le widget tente
+  de sélectionner le PID si sa ligne est accessible. Survoler le nom pour
+  afficher le PID et la valeur.
+- Si Top NET ou Top Max NET indique Admin requis, cliquer sur ce message
+  et accepter la demande de Windows. La suite redémarre avec les mêmes
+  fenêtres dans son processus unique, cette fois avec les droits admin.
+
+Les licences des bibliothèques TraceEvent et Unsafe sont dans Lib/Licences.
