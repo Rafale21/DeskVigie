@@ -8,7 +8,7 @@ DeskVigie is a suite of compact floating widgets for monitoring your computer. E
 
 ## Download and run
 
-1. Download **DeskVigie-Windows-v1.5.10.zip** from [Releases](https://github.com/rafale21/DeskVigie/releases/latest).
+1. Download **DeskVigie-Windows-v1.5.11.zip** from [Releases](https://github.com/rafale21/DeskVigie/releases/latest).
 2. Extract the entire archive to a folder of your choice.
 3. Run **`Lancer-Tous.cmd`**. To open a single widget or add another instance, use the launcher in that widget's subfolder.
 
