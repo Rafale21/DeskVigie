@@ -9,6 +9,7 @@ internal sealed class ClockWidget : SuitePanel
 {
     private static readonly string[] Regions={"fr-FR","en-GB","en-US","en-CA","de-DE","es-ES",
         "pt-BR","zh-CN","hi-IN","ar-SA","bn-BD","ru-RU","ur-PK"};
+    private static readonly string[] KlingonDays={"jaj wa'","DaSjaj","povjaj","ghItlhjaj","loghjaj","buqjaj","ghInjaj"};
     private readonly Font timeFont=new Font("Segoe UI",26,FontStyle.Regular,GraphicsUnit.Pixel);
     private static readonly Rectangle CompactTime=new Rectangle(100,4,50,17);
     private static readonly Color HandColor=Color.FromArgb(220,224,230);
@@ -30,19 +31,29 @@ internal sealed class ClockWidget : SuitePanel
     protected override void Draw(Graphics g)
     {
         Header(g,"HORLOGE",mode==0?98:150);
-        CultureInfo culture=region==""||region=="iso"?CultureInfo.CurrentCulture:CultureInfo.GetCultureInfo(region);
+        CultureInfo weekCulture=region==""||region=="iso"?CultureInfo.CurrentCulture:CultureInfo.GetCultureInfo(region);
         if(mode==2)DrawAnalog(g);
         else if(mode==0)
             Label(g,now.ToString("HH:mm",CultureInfo.InvariantCulture),Heading,Light,CompactTime,true);
         else
             Center(g,now.ToString("h:mm",CultureInfo.InvariantCulture)+(now.Hour<12?" AM":" PM"),timeFont,Light,Face);
 
-        string week=WeekLabel(culture);
+        string week=WeekLabel(weekCulture);
         Rectangle weekArea=WeekArea;
         Label(g,week,Normal,Muted,weekArea,true);
         var dateArea=Rectangle.FromLTRB(DateRow.Left,DateRow.Top,weekArea.Left-2,DateRow.Bottom);
         using(var brush=new SolidBrush(Light))
-            WidgetTitle.Draw(g,now.ToString("dddd d MMM yyyy",culture),Normal,brush,dateArea);
+            WidgetTitle.Draw(g,DateLabel(now,UiText.Language,CultureInfo.CurrentCulture),Normal,brush,dateArea);
+    }
+
+    internal static string DateLabel(DateTime date,int language,CultureInfo systemCulture)
+    {
+        string code=UiLanguages.CultureName(language);
+        if(code=="tlh")
+            return KlingonDays[(int)date.DayOfWeek]+" "+date.ToString("dd/MM/yyyy",CultureInfo.InvariantCulture);
+        CultureInfo culture=systemCulture.TwoLetterISOLanguageName==code
+            ?systemCulture:CultureInfo.GetCultureInfo(code);
+        return date.ToString("dddd d MMM yyyy",culture);
     }
 
     private Rectangle WeekArea { get { return Rectangle.FromLTRB(122,DateRow.Top,DateRow.Right,DateRow.Bottom); } }

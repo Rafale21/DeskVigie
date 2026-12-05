@@ -114,6 +114,7 @@ internal sealed class GadgetDisques : SuitePanel
             catch (System.Security.SecurityException) { }
         }
         if (current.Count == 0) return current;
+        current.Sort((left,right)=>StringComparer.OrdinalIgnoreCase.Compare(left.Letter,right.Letter));
 
         var counters=DiskPerformance.Read();
         foreach(Volume volume in current)
@@ -218,13 +219,15 @@ internal sealed class GadgetDisques : SuitePanel
             Label(g,temperatures.TryGetValue(volume.Letter,out temperature)?temperature.ToString("0")+" °C":"— °C",
                 Small,Red,new Rectangle(58,row,29,12));
             Label(g,UsedCapacity(volume),Small,Light,new Rectangle(88,row,61,12),true);
-            g.FillRectangle(Brushes.Black,4,row+13,146,2);
+            Label(g,"↓ "+CompactRate(volume.Read),Small,Cyan,new Rectangle(4,row+13,56,13));
+            Label(g,volume.Busy<0?"— %":Digits(volume.Busy)+" %",Small,color,new Rectangle(61,row+13,32,13));
+            Label(g,"↑ "+CompactRate(volume.Write),Small,Orange,new Rectangle(94,row+13,56,13),true);
+            using(var track=new SolidBrush(Color.FromArgb(65,color)))
             using(var progress=new SolidBrush(color))
-                g.FillRectangle(progress,4,row+13,(int)Math.Round(146.0*volume.Used/volume.Total),2);
-            Label(g,"↓ "+CompactRate(volume.Read),Small,Cyan,new Rectangle(4,row+16,56,13));
-            Label(g,volume.Busy<0?"— %":Digits(volume.Busy)+" %",Small,color,new Rectangle(61,row+16,32,13));
-            Label(g,"↑ "+CompactRate(volume.Write),Small,Orange,new Rectangle(94,row+16,56,13),true);
-            if(row>VolumeRowsTop)g.FillRectangle(Brushes.Black,4,row-3,146,1);
+            {
+                g.FillRectangle(track,4,row+28,146,2);
+                g.FillRectangle(progress,4,row+28,(int)Math.Round(146.0*volume.Used/volume.Total),2);
+            }
             row+=RowHeight;
         }
         if(row==VolumeRowsTop)Label(g,volumes.Count==0?"Aucun volume":"Volumes masqués",Small,Muted,new Rectangle(4,row,146,15));

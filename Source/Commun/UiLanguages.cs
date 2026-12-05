@@ -14,6 +14,11 @@ internal static class UiLanguages
         return found>0?found:2;
     }
 
+    public static string CultureName(int language)
+    {
+        return Codes[language];
+    }
+
     public static string Text(int language,string english)
     {
         string[] fields;

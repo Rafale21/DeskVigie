@@ -64,33 +64,18 @@ internal sealed class GadgetConso : SuitePanel
 
     private static string Format(PowerValue value)
     {
-        return (value.Estimated?"≈ ":"")+value.Watts.ToString(value.Watts<10?"0.#":"0")+" W";
+        return value.Watts.ToString(value.Watts<10?"0.#":"0")+" W";
     }
 
     protected override void Draw(Graphics g)
     {
         PowerValue current=readings.Find(value=>value.Id==selected);
-        string watts=current==null?"— W":Format(current);
         Header(g,"CONSO",Selector.Left-2);
         string device=current==null?(selected=="total"?"Total":"Équipement absent"):current.Name;
         Label(g,device,Small,Muted,new Rectangle(Selector.Left,Selector.Top,Selector.Width-10,Selector.Height),true);
         Label(g,"▾",Small,Muted,new Rectangle(Selector.Right-10,Selector.Top,10,Selector.Height),true);
 
-        const int left=4,rowTop=21,rowHeight=15;
-        int wattsWidth=Measure(g,watts,Heading);
-        using(var brush=new SolidBrush(current!=null && current.Estimated?Orange:Green))
-            WidgetTitle.TightLine(g,watts,Heading,brush,new Rectangle(left,rowTop,wattsWidth,rowHeight),false);
-        int next=left+wattsWidth+2;
-        PowerStatus state=SystemInformation.PowerStatus;
-        if(chargingWatts>0 && (state.BatteryChargeStatus&BatteryChargeStatus.Charging)!=0)
-        {
-            string charge="−"+chargingWatts.ToString(chargingWatts<10?"0.#":"0")+" W";
-            int width=Measure(g,charge,Small);
-            using(var brush=new SolidBrush(Cyan))
-                WidgetTitle.TightLine(g,charge,Small,brush,new Rectangle(next,rowTop,width,rowHeight),false);
-            next+=width+2;
-        }
-        if(next<150)DrawBattery(g,state,new Rectangle(next,rowTop,150-next,rowHeight));
+        DrawValues(g,current);
         if(!ChartVisible)return;
         if(!Transparent)using(var bg=new SolidBrush(GraphBackground()))g.FillRectangle(bg,Chart);
         using(var rail=new Pen(Color.FromArgb(130,123,142,163)))
@@ -133,28 +118,58 @@ internal sealed class GadgetConso : SuitePanel
 
     private static int Measure(Graphics g,string value,Font font)
     {
+        if(value.Length==0)return 0;
         using(var format=StringFormat.GenericTypographic)
             return (int)Math.Ceiling(g.MeasureString(value,font,512,format).Width);
     }
 
-    private void DrawBattery(Graphics g,PowerStatus state,Rectangle bounds)
+    private static void DrawValue(Graphics g,string value,Font font,Color color,int x,int width)
     {
+        if(width==0)return;
+        using(var brush=new SolidBrush(color))
+            WidgetTitle.TightLine(g,value,font,brush,new Rectangle(x,0,width,15),false);
+    }
+
+    private void DrawValues(Graphics g,PowerValue current)
+    {
+        const int left=4,top=21,available=146,gap=2;
+        PowerStatus state=SystemInformation.PowerStatus;
         BatteryChargeStatus flags=state.BatteryChargeStatus;
-        float charge=state.BatteryLifePercent;
-        if(flags==BatteryChargeStatus.Unknown || (flags&BatteryChargeStatus.NoSystemBattery)!=0 ||
-            charge<0 || charge>1) return;
         bool charging=(flags&BatteryChargeStatus.Charging)!=0;
         bool discharging=state.PowerLineStatus==PowerLineStatus.Offline;
-        bool critical=(flags&BatteryChargeStatus.Critical)!=0 || (discharging && charge<=0.10f);
-        Color color=critical?Red:discharging?Color.Gold:charging?Cyan:
-            state.PowerLineStatus==PowerLineStatus.Online?Green:Muted;
-        string value="▣ "+charge.ToString("0%");
-        if(discharging && state.BatteryLifeRemaining>=0)
+        string watts=current==null?"— W":Format(current);
+        string charge=chargingWatts>0&&charging?"−"+chargingWatts.ToString(chargingWatts<10?"0.#":"0")+" W":"";
+        string battery="", remaining="";
+        Color batteryColor=Muted;
+        float level=state.BatteryLifePercent;
+        if(flags!=BatteryChargeStatus.Unknown&&(flags&BatteryChargeStatus.NoSystemBattery)==0&&level>=0&&level<=1)
         {
-            var remaining=TimeSpan.FromSeconds(state.BatteryLifeRemaining);
-            value+=" · "+((int)remaining.TotalHours)+"h"+remaining.Minutes.ToString("00");
+            bool critical=(flags&BatteryChargeStatus.Critical)!=0||(discharging&&level<=0.10f);
+            batteryColor=critical?Red:discharging?Color.Gold:charging?Cyan:
+                state.PowerLineStatus==PowerLineStatus.Online?Green:Muted;
+            battery="▣ "+level.ToString("0%");
+            int seconds=state.BatteryLifeRemaining;
+            if(discharging&&seconds>=0)
+            {
+                var time=TimeSpan.FromSeconds(seconds);
+                remaining=((int)time.TotalHours)+"h"+time.Minutes.ToString("00");
+            }
         }
-        Label(g,value,Small,color,bounds,true);
+
+        int wattsWidth=Measure(g,watts,Heading), chargeWidth=Measure(g,charge,Heading);
+        int batteryWidth=Measure(g,battery,Small), remainingWidth=Measure(g,remaining,Heading);
+        int batteryGroup=batteryWidth+(remainingWidth>0?gap+remainingWidth:0);
+        int minimum=wattsWidth+(chargeWidth>0?gap+chargeWidth:0)+(batteryGroup>0?gap+batteryGroup:0);
+        float squeeze=Math.Min(1f,(float)available/minimum);
+        int right=Math.Max(available,minimum);
+        GraphicsState drawing=g.Save();
+        g.TranslateTransform(left,top);
+        g.ScaleTransform(squeeze,1);
+        DrawValue(g,watts,Heading,current!=null&&current.Estimated?Orange:Green,0,wattsWidth);
+        DrawValue(g,charge,Heading,Cyan,wattsWidth+gap,chargeWidth);
+        DrawValue(g,battery,Small,batteryColor,right-batteryGroup,batteryWidth);
+        DrawValue(g,remaining,Heading,batteryColor,right-remainingWidth,remainingWidth);
+        g.Restore(drawing);
     }
 
     private void Choices(ToolStripItemCollection items)
