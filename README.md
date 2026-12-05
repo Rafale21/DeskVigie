@@ -1,3 +1,5 @@
+![DeskVigie widgets on the Windows desktop](Assets/DeskVigie1.jpg)
+
 # DeskVigie
 
 **Floating widgets for Windows**
