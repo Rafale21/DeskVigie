@@ -1,4 +1,8 @@
+<h2>Screenshots</h2>
+
+<p>
 ![DeskVigie widgets on the Windows desktop](Assets/DeskVigie1.jpg)
+</p>
 
 # DeskVigie
 
