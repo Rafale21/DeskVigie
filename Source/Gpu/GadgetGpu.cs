@@ -202,8 +202,13 @@ internal sealed class GadgetGpu : SuitePanel
         Value(g,displayedClock,"10000 MHz",sensorFont,ProcessorWidgetStyle.LoadTrace,FrequencyArea);
         Value(g,activity,"100 %",loadFont,ProcessorWidgetStyle.LoadTrace,LoadArea,true);
         string dedicated=active==null?"—":Bytes(active.Dedicated)+(active.Capacity>0?" / "+Bytes(active.Capacity):"");
+        if(active!=null && active.Capacity>0 && active.Dedicated>=0)
+        {
+            int usedPercent=(int)Math.Round(100.0*active.Dedicated/active.Capacity);
+            dedicated=usedPercent.ToString()+"%"+"  "+dedicated;
+        }
         Value(g,"VRAM","VRAM",sensorFont,ProcessorWidgetStyle.Memory,new Rectangle(4,38,37,10));
-        Value(g,UiText.Display(dedicated),"100,0 Go / 100,0 Go",sensorFont,ProcessorWidgetStyle.Memory,new Rectangle(42,38,108,10),true);
+        Value(g,UiText.Display(dedicated),UiText.Display(dedicated),sensorFont,ProcessorWidgetStyle.Memory,new Rectangle(42,38,108,10),true);
         Label(g,"Partagée",Small,Muted,new Rectangle(4,49,58,10));
         Value(g,active==null?"—":UiText.Display(Bytes(active.Shared)),"100,0 Go",sensorFont,Muted,new Rectangle(62,49,88,10),true);
         Value(g,temperature==null?UiText.T("Temp. — ▾"):temperature.Format("°C")+" ▾",

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=DeskVigie
+Comment=Widgets de surveillance du système
+Exec=deskvigie
+Icon=deskvigie
+Terminal=false
+Categories=System;Monitor;
+StartupNotify=false

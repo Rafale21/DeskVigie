@@ -157,7 +157,7 @@ internal sealed class GadgetConso : SuitePanel
         }
 
         int wattsWidth=Measure(g,watts,Heading), chargeWidth=Measure(g,charge,Heading);
-        int batteryWidth=Measure(g,battery,Small), remainingWidth=Measure(g,remaining,Heading);
+        int batteryWidth=Measure(g,battery,Normal), remainingWidth=Measure(g,remaining,Heading);
         int batteryGroup=batteryWidth+(remainingWidth>0?gap+remainingWidth:0);
         int minimum=wattsWidth+(chargeWidth>0?gap+chargeWidth:0)+(batteryGroup>0?gap+batteryGroup:0);
         float squeeze=Math.Min(1f,(float)available/minimum);
@@ -167,7 +167,7 @@ internal sealed class GadgetConso : SuitePanel
         g.ScaleTransform(squeeze,1);
         DrawValue(g,watts,Heading,current!=null&&current.Estimated?Orange:Green,0,wattsWidth);
         DrawValue(g,charge,Heading,Cyan,wattsWidth+gap,chargeWidth);
-        DrawValue(g,battery,Small,batteryColor,right-batteryGroup,batteryWidth);
+        DrawValue(g,battery,Normal,batteryColor,right-batteryGroup,batteryWidth);
         DrawValue(g,remaining,Heading,batteryColor,right-remainingWidth,remainingWidth);
         g.Restore(drawing);
     }

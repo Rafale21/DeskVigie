@@ -1,0 +1,5 @@
+#!/bin/sh
+if [ -n "${DISPLAY:-}" ] && [ -z "${GDK_BACKEND:-}" ]; then
+    export GDK_BACKEND=x11
+fi
+exec /usr/bin/python3 -B /usr/share/deskvigie/main.py "$@"

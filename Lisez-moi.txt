@@ -1,4 +1,4 @@
-﻿DeskVigie v1.5.10 pour Windows 10 et 11 avec .NET Framework 4.8
+﻿DeskVigie v1.5.12 pour Windows 10 et 11 avec .NET Framework 4.8
 
 Mise à jour depuis Widgets PC
 - Quitte l’ancienne version avant de lancer DeskVigie. Les réglages
@@ -94,10 +94,11 @@ Réglages communs
 
 Disques
 - Nom, température, capacité utilisée/totale tiennent sur la première ligne.
-  Sous la barre figurent ↓ (lecture), activité en % et ↑ (écriture).
+  La barre de capacité est sous ↓ (lecture), activité en % et ↑ (écriture).
   Capacités et débits sont arrondis à trois chiffres significatifs.
 - Le graphique trace l’activité de 0 à 100 %, calculée à partir du temps
-  où le volume n’est pas inactif. Les débits restent visibles sous la barre.
+  où le volume n’est pas inactif. Les couleurs des lettres de lecteur
+  forment un dégradé et correspondent à celles du TOP Disques.
 - Un clic sur un volume l’isole et cadre sa ligne. Choisir Tous pour revoir
   l’ensemble. Le menu Volumes affichés permet de masquer un volume.
 - Le capteur de température appartient au disque physique. Un tiret signifie
@@ -138,21 +139,23 @@ GPU et CPU
 Consommation
 - Clique sur la durée sous le graphique pour choisir 30 s, 1 min, 2 min
   ou 5 min. Le choix est mémorisé par widget.
-- La puissance de recharge apparaît à côté de la consommation, en plus
-  petit et précédée du signe −, pendant la charge si un capteur ou le
+- La puissance de recharge apparaît à côté de la consommation, dans la
+  même taille et précédée du signe −, pendant la charge si un capteur ou le
   pilote de la batterie fournit cette mesure.
 - Le sélecteur d’équipement est en haut à droite. La consommation et la
   puissance de recharge apparaissent sous CONSO.
 - Sur un PC à batterie, le pourcentage apparaît en vert quand la charge est
   arrêtée sur secteur (y compris sous 100 %), en jaune en décharge, en rouge
   en état critique et en cyan pendant la charge. L’autonomie restante
-  s’affiche en décharge lorsque Windows l’estime.
-- Le symbole ≈ signale une estimation. Total mesuré exige un capteur
+  s’affiche en décharge, à la même taille que la consommation, lorsque
+  Windows l’estime.
+- L’orange signale une estimation. Total mesuré exige un capteur
   d’entrée d’alimentation. La batterie ne figure pas sur la courbe.
 
 Horloge et zone de notification
 - Cliquer sur l’heure fait défiler 24 h, 12 h AM/PM et l’horloge à aiguilles.
   Cliquer sur la semaine ouvre le choix des règles régionales ou ISO 8601.
+  Le jour affiché suit la langue de DeskVigie.
 - L’icône dans la zone de notification est visible par défaut. Si tu la
   masques, fais un clic droit sur un widget > Afficher l’icône. Depuis cette icône, on peut masquer ou
   réafficher tous les widgets, masquer l’icône ou quitter la suite.
