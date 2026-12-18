@@ -1,0 +1,11 @@
+pkgname=deskvigie
+pkgver=1.5.13
+pkgrel=1
+pkgdesc="Widgets de bureau pour la surveillance du système"
+arch=('any')
+depends=('python' 'python-gobject' 'python-cairo' 'python-psutil' 'gtk3' 'ttf-dejavu')
+optdepends=('xorg-xwayland: placement des widgets sous Wayland' 'nvidia-utils: relevés NVIDIA facultatifs')
+package() {
+    cp -R "$startdir/usr" "$pkgdir/"
+    chmod 755 "$pkgdir/usr/bin/deskvigie"
+}

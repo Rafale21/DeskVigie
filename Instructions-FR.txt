@@ -1,0 +1,9 @@
+DeskVigie v1.5.13 — publication sur GitHub
+
+1. Extrais cette archive dans un nouveau dossier.
+2. Sur https://github.com/Rafale21/DeskVigie/upload/main dépose uniquement le contenu de 01-Depot, en conservant les sous-dossiers. À la racine tu dois voir README.md, Lisez-moi.txt, Source et Linux. Ne supprime rien. Assets/DeskVigie1.jpg est déjà en ligne.
+3. Écris le message « DeskVigie v1.5.13 for Windows, Linux Mint and Arch Linux » puis valide sur main avec Commit changes.
+4. Sur https://github.com/Rafale21/DeskVigie/releases/new crée le tag v1.5.13 sur main après le commit. Titre conseillé « DeskVigie v1.5.13 — Windows, Linux Mint & Arch Linux ».
+5. Colle le texte de 03-Notes-EN.md dans la description. Ajoute les trois fichiers de 02-Release tels quels, sans les décompresser ni les renommer. Ne joins pas le kit complet.
+6. Laisse la préversion décochée, choisis Set as latest release puis Publish release. Conserve la v1.5.12.
+7. Vérifie la capture et les trois liens de téléchargement sur la page du dépôt. Les liens directs ne fonctionnent qu’après publication.
