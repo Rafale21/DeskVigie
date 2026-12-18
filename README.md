@@ -4,13 +4,13 @@ Compact floating widgets for **Windows, Linux Mint and Arch Linux**. Monitor CPU
 
 ![DeskVigie widgets on the Windows desktop](Assets/DeskVigie1.jpg)
 
-## Download DeskVigie v1.5.12
+## Download DeskVigie v1.5.13
 
 | System | Download | Installation |
 | --- | --- | --- |
-| Windows 10 and 11 | [Windows ZIP](https://github.com/Rafale21/DeskVigie/releases/download/v1.5.12/DeskVigie-Windows-v1.5.13.zip) | Extract the whole archive and run `Lancer-Tous.cmd`. |
-| Linux Mint | [Debian package](https://github.com/Rafale21/DeskVigie/releases/download/v1.5.12/deskvigie_1.5.13_all.deb) | Open the file with the package installer. |
-| Arch Linux | [Arch package](https://github.com/Rafale21/DeskVigie/releases/download/v1.5.12/deskvigie-1.5.13-1-any.pkg.tar.zst) | Install the local package with `pacman` as shown below. |
+| Windows 10 and 11 | [Windows ZIP](https://github.com/Rafale21/DeskVigie/releases/download/v1.5.13/DeskVigie-Windows-v1.5.13.zip) | Extract the whole archive and run `Lancer-Tous.cmd`. |
+| Linux Mint | [Debian package](https://github.com/Rafale21/DeskVigie/releases/download/v1.5.13/deskvigie_1.5.13_all.deb) | Open the file with the package installer. |
+| Arch Linux | [Arch package](https://github.com/Rafale21/DeskVigie/releases/download/v1.5.13/deskvigie-1.5.13-1-any.pkg.tar.zst) | Install the local package with `pacman` as shown below. |
 
 [Release notes and all downloads](https://github.com/Rafale21/DeskVigie/releases/tag/v1.5.13)
 
